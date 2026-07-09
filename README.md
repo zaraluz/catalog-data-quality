@@ -141,6 +141,10 @@ dbt docs generate
 dbt docs serve
 ```
 
+Lineage graph, generated automatically from the models' `ref()` calls:
+
+![dbt lineage graph](docs/lineage_graph.png)
+
 ### A known, documented simplification
 
 The dbt pipeline identifies categories by **name**, not by the raw hierarchy code (unlike the Python engine, which uses the code). If two different category codes happen to share the same name in the catalog (this happened for real with a "FISH MARKET" category during validation), the dbt version merges them, slightly under-counting inconsistency (~0.04% difference observed against the Python engine's output on the same real dataset). Documented here rather than silently fixed, since it's a legitimate design trade-off, not a bug.
@@ -160,6 +164,8 @@ A human-in-the-loop interface (`app_streamlit/app.py`) that:
 cd app_streamlit
 streamlit run app.py
 ```
+
+![Streamlit review interface](docs/streamlit_review.png)
 
 ---
 
