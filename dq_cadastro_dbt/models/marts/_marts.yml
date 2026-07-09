@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: mart_sugestoes
+    description: "Prioritized list of products with a recategorization suggestion."
+    columns:
+      - name: id
+        description: "Product identifier (SKU)."
+        data_tests:
+          - unique
+          - not_null
+      - name: alerta
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['ok', 'revisar_composto']

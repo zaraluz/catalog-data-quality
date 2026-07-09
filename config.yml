@@ -1,0 +1,60 @@
+# =============================================================================
+# config.yml — configuration for the catalog I work with (demo supermarket)
+# =============================================================================
+
+fonte:
+  coluna_id: "id"
+  coluna_descricao: "descricaocompleta"
+  colunas_hierarquia_produto:
+    - "mercadologico1"
+    - "mercadologico2"
+    - "mercadologico3"
+    - "mercadologico4"
+    - "mercadologico5"
+  categoria_coluna_nivel: "nivel"
+  categoria_coluna_nome: "descricao"
+  colunas_hierarquia_categoria:
+    - "mercadologico1"
+    - "mercadologico2"
+    - "mercadologico3"
+    - "mercadologico4"
+    - "mercadologico5"
+
+analise:
+  nivel_analise: 2
+  idioma: "pt-br"
+
+deteccao:
+  head_word_min_len: 3
+
+  displacement:
+    home_freq_min: 5
+    home_share_min: 0.6
+
+  # "Usage/attribute" categories — excluded as a suggestion ORIGIN.
+  # USO CONSUMO ("general use") was confirmed. The others came off the
+  # inconsistency ranking as likely attribute-categories (high rate = attribute signal).
+  # >>> REVIEW and remove any that AREN'T actually attributes in your catalog. <<<
+  categorias_por_uso:
+    - "USO CONSUMO"
+    - "LIGHT"             # ~90% rate — almost certainly an attribute
+    - "DIET"
+    - "ARTIGOS NATALINOS" # seasonal/attribute (Christmas items)
+    - "ATIVO IMOBILIZADO" # accounting classification, not a product type
+    - "BEBIDAS ALTO RISCO"
+    # add/remove based on your own inconsistencia_por_categoria.csv
+
+  conectores_composto:
+    - "de"
+    - "do"
+    - "da"
+    - "com"
+    - "tipo"
+    - "sabor"
+
+  stopwords_extra:
+    - "kit"
+    - "und"
+    - "unid"
+    - "pct"
+    - "cx"

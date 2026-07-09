@@ -1,0 +1,21 @@
+name: 'dq_cadastro_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dq_cadastro'
+
+model-paths: ["models"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dq_cadastro_dbt:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

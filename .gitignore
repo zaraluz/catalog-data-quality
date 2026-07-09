@@ -1,0 +1,34 @@
+# --- credenciais e segredos (NUNCA commitar) ---
+.aws/
+.env
+*.pem
+credentials
+
+# --- dados reais de cliente (NUNCA commitar) ---
+*.csv
+!config.example.yml
+produto.csv
+mercadologico.csv
+sugestoes.csv
+orfaos.csv
+inconsistencia_por_categoria.csv
+resultado/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# --- editores ---
+.vscode/
+.idea/
+
+# --- dbt ---
+target/
+dbt_packages/
+logs/
+
+# --- streamlit: estado local de revisao (nao e dado de portfolio) ---
+app_streamlit/decisoes.csv

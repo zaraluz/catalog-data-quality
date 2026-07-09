@@ -1,0 +1,69 @@
+# =============================================================================
+# config.example.yml
+# The contract that makes the tool generic: each supermarket describes its
+# own catalog here. The engine reads this and adapts -- nothing is hardcoded
+# in the code. Supports variable product-hierarchy depth (3, 4, 5...).
+# =============================================================================
+
+fonte:
+  # --- product table ---
+  coluna_id: "id"                       # unique product identifier (SKU)
+  coluna_descricao: "descricaocompleta" # text describing the product
+  # list the PRODUCT hierarchy columns, from highest to lowest level.
+  # can have 3, 4, 5... however many levels the catalog has.
+  colunas_hierarquia_produto:
+    - "mercadologico1"
+    - "mercadologico2"
+    - "mercadologico3"
+    - "mercadologico4"
+    - "mercadologico5"
+
+  # --- category table (code -> name lookup) ---
+  categoria_coluna_nivel: "nivel"       # column that tells the node's level
+  categoria_coluna_nome: "descricao"    # human-readable category name
+  # hierarchy columns IN THE CATEGORY TABLE (usually the same as the product's)
+  colunas_hierarquia_categoria:
+    - "mercadologico1"
+    - "mercadologico2"
+    - "mercadologico3"
+    - "mercadologico4"
+    - "mercadologico5"
+
+analise:
+  # which level to use as "category" for the analysis.
+  # 2 = more conservative/reliable; deeper levels = more granular, more noise.
+  nivel_analise: 2
+  idioma: "pt-br"
+
+deteccao:
+  # minimum length of the first word (discards 1-2 letter abbreviations)
+  head_word_min_len: 3
+
+  displacement:
+    # the home category only counts if the word appears there at least N times
+    home_freq_min: 5
+    # the word needs to be concentrated in the home category (>= this share of occurrences)
+    home_share_min: 0.6
+
+  # "usage-based" categories (defined by how the item is used, not what it is).
+  # excluded as a suggestion ORIGIN to avoid false positives.
+  categorias_por_uso:
+    - "USO CONSUMO"
+
+  # connector words that signal a compound name (e.g. "ARROZ DE AVEIA").
+  # products whose 2nd word is here get the 'revisar_composto' alert.
+  conectores_composto:
+    - "de"
+    - "do"
+    - "da"
+    - "com"
+    - "tipo"
+    - "sabor"
+
+  # extra noise to ignore during tokenization (besides digits and short tokens)
+  stopwords_extra:
+    - "kit"
+    - "und"
+    - "unid"
+    - "pct"
+    - "cx"
