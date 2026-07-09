@@ -127,6 +127,48 @@ Same displacement logic, reimplemented as SQL models running directly against At
 - **intermediate** (`int_produto_categoria`, `int_head_word_freq`, `int_head_word_home`, `int_categoria_departamento`) — category resolution, tokenization, word frequency per category, home-category detection via window functions, and department (level-1) name lookup.
 - **marts** (`mart_sugestoes`) — the final, business-ready suggestion table.
 
+### Setup
+
+Requires `dbt-core` and the Athena adapter:
+
+```bash
+pip install dbt-core dbt-athena-community
+```
+
+dbt keeps warehouse credentials out of the project, in a `profiles.yml` file that lives outside the repo (`~/.dbt/profiles.yml`), so it's never committed. Minimal example for this project:
+
+```yaml
+dq_cadastro:
+  target: dev
+  outputs:
+    dev:
+      type: athena
+      s3_staging_dir: s3://your-bucket/athena-results/
+      region_name: your-region
+      database: awsdatacatalog
+      schema: varejinho
+      work_group: primary
+      aws_profile_name: default
+      threads: 4
+```
+
+### From pandas to SQL: the same logic, two engines
+
+The dbt pipeline isn't a rewrite from scratch — it's the exact same displacement logic from `engine.py`, expressed as SQL instead of pandas. The key translation is the "home category" step:
+
+- In Python: `freq.groupby("head_word")["freq_cat"].idxmax()` picks the row with the highest frequency for each word.
+- In SQL (`int_head_word_home.sql`): a window function does the same job —
+
+```sql
+row_number() over (
+    partition by head_word
+    order by freq_cat desc
+) as posicao
+-- ... where posicao = 1
+```
+
+`partition by head_word` groups the calculation per word without collapsing rows (unlike `group by`, which would merge them), and `row_number()` ranks each category inside that group — rank 1 is the winner. Having a Python engine with a known-correct output made it possible to validate the SQL rewrite against real numbers, not just "it ran without errors" (see the simplification note below, found by exactly that kind of check).
+
 ### Data tests
 
 - `unique` / `not_null` on `mart_sugestoes.id`
