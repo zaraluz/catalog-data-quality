@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_produtos_categorizados
+    description: "Each product joined to its current category name (level 2), with head_word/segunda_palavra extracted from the description for tokenization."
+
+  - name: int_head_words_agregados
+    description: "How many times each head_word appears in each category -- the raw frequency count behind the home-category calculation."
+
+  - name: int_head_words_ranqueados
+    description: "For each head_word, the category where it appears most (its 'home'), with home_freq and home_share computed via a row_number() window function."
+
+  - name: int_categorias_mapeadas
+    description: "Lookup from category name (level 2) to department name (level 1), deduplicated to one row per category."

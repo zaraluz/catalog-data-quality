@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_varejinho__produtos
+    description: "1-to-1 staging of the raw product catalog. Only whitespace trimming and primary key renaming; no business logic."
+    columns:
+      - name: produto_id
+        description: "Product identifier (SKU), as it comes from the source ERP."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_varejinho__mercadologicos
+    description: "1-to-1 staging of the raw category hierarchy table (up to 5 levels: nivel 1 = department, nivel 2 = category, ...)."
+    columns:
+      - name: nivel
+        description: "Hierarchy level of this row (1 = department, 2 = category, ...)."
+        data_tests:
+          - not_null

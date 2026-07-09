@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: varejinho
+    description: "Raw retail catalog tables, as they land in Athena from the source ERP."
+    schema: varejinho
+    tables:
+      - name: produto
+        description: "Raw product catalog, one row per SKU."
+      - name: mercadologico
+        description: "Raw category hierarchy table (up to 5 levels: nivel 1 = department, nivel 2 = category, ...)."

@@ -123,8 +123,8 @@ python -m pytest tests/ -v
 
 Same displacement logic, reimplemented as SQL models running directly against Athena, following the staging → intermediate → marts convention:
 
-- **staging** (`stg_produto`, `stg_mercadologico`) — raw source cleanup (whitespace trimming from padded `CHAR` columns).
-- **intermediate** (`int_produto_categoria`, `int_head_word_freq`, `int_head_word_home`, `int_categoria_departamento`) — category resolution, tokenization, word frequency per category, home-category detection via window functions, and department (level-1) name lookup.
+- **staging** (`stg_varejinho__produtos`, `stg_varejinho__mercadologicos`) — 1-to-1 with the raw tables, referenced through the `source()` macro (declared in `_sources.yml`); only whitespace trimming and primary key renaming, no business logic.
+- **intermediate** (`int_produtos_categorizados`, `int_head_words_agregados`, `int_head_words_ranqueados`, `int_categorias_mapeadas`) — category resolution, tokenization, word frequency per category, home-category detection via window functions, and department (level-1) name lookup. Materialized as `ephemeral`: compiled inline into the mart, never built as their own table/view, so intermediate logic stays out of the schema end users query.
 - **marts** (`mart_sugestoes`) — the final, business-ready suggestion table.
 
 ### Setup
@@ -157,7 +157,7 @@ dq_cadastro:
 The dbt pipeline isn't a rewrite from scratch — it's the exact same displacement logic from `engine.py`, expressed as SQL instead of pandas. The key translation is the "home category" step:
 
 - In Python: `freq.groupby("head_word")["freq_cat"].idxmax()` picks the row with the highest frequency for each word.
-- In SQL (`int_head_word_home.sql`): a window function does the same job —
+- In SQL (`int_head_words_ranqueados.sql`): a window function does the same job —
 
 ```sql
 row_number() over (
@@ -171,7 +171,7 @@ row_number() over (
 
 ### Data tests
 
-- `unique` / `not_null` on `mart_sugestoes.id`
+- `unique` / `not_null` on `stg_varejinho__produtos.produto_id` and `mart_sugestoes.id`
 - `accepted_values` on `alerta`
 - a custom test asserting no suggestion originates from a usage-based category
 
