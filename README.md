@@ -10,6 +10,8 @@ The project has three layers, built incrementally:
 2. **dbt pipeline** (`dq_cadastro_dbt/`) — the same logic reimplemented as tested, documented SQL models running directly in the data warehouse (Athena).
 3. **Streamlit review app** (`app_streamlit/`) — a human-in-the-loop interface where suggestions are approved, corrected, or dismissed, producing a ready-to-apply correction file.
 
+![Architecture overview](docs/architecture.svg)
+
 ---
 
 ## The core idea: displacement
